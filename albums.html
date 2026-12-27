@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse the Trivia Dad collection of classic album covers.">
+<title>Classic Albums | The Adventures of Trivia Dad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142f49;--ink:#111820;--blue:#a9dff2;--cream:#fffdf7;--line:#a9bdc9}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:#fff}body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}
+.masthead{position:relative;width:100%;line-height:0;background:var(--navy);overflow:hidden}.masthead picture{display:block;width:100%}.masthead img{display:block;width:100%;height:auto}
+main{max-width:1500px;margin:0 auto;padding:28px 20px 40px}.intro{text-align:center;margin:0 auto 18px;max-width:760px}.intro p{font:400 clamp(15px,1.5vw,19px)/1.45 Kalam,cursive;margin:0;color:#30343a}
+.album-widget{width:100%;max-width:600px;margin:0 auto;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;background:var(--cream);box-shadow:0 2px 3px #0000000d}.widget-heading{min-height:64px;margin:0;display:flex;align-items:center;padding:10px 22px;background:var(--blue);border-bottom:1px solid #8fcfe4;font:400 clamp(21px,2.25vw,30px)/1.15 'Barlow Condensed',Arial,sans-serif;color:#111;letter-spacing:.1px}.widget-body{padding:12px 18px 22px}.record-area{position:relative;width:min(100%,480px);aspect-ratio:1/1;margin:0 auto;touch-action:pan-y;user-select:none;isolation:isolate}.record-stack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.record-card{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .32s ease,opacity .32s ease}.record-card.is-leaving-next{transform:translateX(115%);opacity:0}.record-card.is-leaving-prev{transform:translateX(-115%);opacity:0}.record-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#574630;font:700 clamp(14px,2vw,23px)/1.25 Kalam,cursive;background:linear-gradient(135deg,#f0dfbc,#d8c39b);border-radius:18px}.record-area.is-empty .record-placeholder{background:transparent;color:#493b2c;text-shadow:0 1px 0 #fff8}
+.record-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin:4px auto 0}.record-button{appearance:none;border:2px solid #102b43;border-radius:999px;background:var(--navy);color:white;min-width:48px;height:44px;padding:0 17px;font:700 25px/1 'Barlow Condensed',Arial,sans-serif;cursor:pointer;box-shadow:0 2px 0 #091b2b}.record-button:hover{background:#205779}.record-button:focus-visible{outline:3px solid #e3b82f;outline-offset:3px}.counter{min-width:88px;text-align:center;font:700 15px 'Barlow Condensed',Arial,sans-serif;color:#34414b}.hint{text-align:center;margin:12px 0 0;color:#5b5b5b;font:400 14px/1.35 Kalam,cursive}.album-meta{text-align:center;margin:4px 0 0;font:400 15px Kalam,cursive;color:#4a4a4a}
+footer{margin:0;background:var(--navy);color:#fff;text-align:center;padding:18px 12px;font-size:14px}
+@media(max-width:650px){main{padding:16px 10px 24px}.album-widget{width:100%;max-width:600px;border-radius:16px}.widget-heading{min-height:54px;padding:8px 14px;font-size:23px}.widget-body{padding:8px 8px 18px}.record-area{width:min(100%,480px)}.record-controls{gap:16px}.record-button{height:42px;min-width:44px}.hint{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.record-card{transition:none}}
+</style>
+</head>
+<body>
+<header class="masthead" aria-label="Trivia Dad Classic Albums">
+<picture>
+  <source media="(max-width: 650px)" srcset="assets/classicalbums-banner-mobile.png">
+  <img src="assets/classicalbum-banner-desktop.png" alt="Trivia Dad presents Classic Albums — a cartoon record shop with vinyl shelves and a turntable">
+</picture>
+</header>
+<main><div class="intro"><p>Take a rummage through the Trivia Dad record collection. Pick a sleeve, turn it over, and see what’s next!</p></div>
+<section class="album-widget" aria-label="Classic Albums record collection"><h1 class="widget-heading" id="album-title">The Trivia Dad Record Collection</h1><div class="widget-body">
+<div class="record-area" id="record-area" aria-label="Swipe through the album covers"><div class="record-stack" id="record-stack" aria-live="polite"><div class="record-placeholder" id="cover-placeholder">Your record collection goes here.<br>Drop album cover images into the <strong>albums</strong> folder.</div></div></div>
+<div class="record-controls"><button class="record-button" id="previous" type="button" aria-label="Previous album">&#8592;</button><span class="counter" id="counter" aria-live="polite">0 / 0</span><button class="record-button" id="next" type="button" aria-label="Next album">&#8594;</button></div><p class="hint">Swipe left or right, or use the arrows, to browse the records.</p><p class="album-meta" id="album-meta"></p>
+</div></section></main><footer>Copyright conrad4peace.com All Rights Reserved.</footer>
+<script>
+/* Add filenames to this list as you add album covers to the /albums folder.
+   Naming format: Artist-Album-Year.png. Dots are converted to spaces in the title.
+   The PNG artwork already contains its own rotation; CSS only layers the images. */
+const albumFiles = [
+
+  'The.Beatles-Abbey.Road-1969.png',
+  "The.Beach.Boys-Surfin'.Safari-1962.png",
+  'Frank.Sinatra-Classic.Sinatra-1960.png',
+  'Led.Zeppelin-Led.Zeppelin.IV-1971.png',
+  'Neil.Diamond-Hot.August.Night-1972.png',
+  'Bruce.Springsteen-Born.To.Run-1975.png',
+  'Fleetwood.Mac-Rumours-1977.png',
+  'Pink.Floyd-The.Wall-1979.png',
+  'The.Clash-London.Calling-1979.png',
+  'Stevie.Wonder-Hotter.Than.July-1980.png',
+  'Michael.Jackson-Thriller-1982.png',
+  'Bruce.Springsteen-Born.In.The.USA-1984.png',
+  'Prince-Purple.Rain-1984.png',
+  'Eric.Clapton-Unplugged-1992.png',
+  'TriviaDad-Vinyl.Collection-2026.png'
+];
+const area=document.getElementById('record-area');
+const stack=document.getElementById('record-stack');
+const placeholder=document.getElementById('cover-placeholder');
+const title=document.getElementById('album-title');
+const meta=document.getElementById('album-meta');
+const counter=document.getElementById('counter');
+let current=0,startX=0,startY=0,animating=false;
+function details(filename){
+  const clean=filename.replace(/\.[^.]+$/,'');
+  const match=clean.match(/^(.*?)-(.*)-(\d{4})$/);
+  if(!match)return {title:clean.replace(/\./g,' '),artist:'',album:'',year:''};
+  const artist=match[1].replace(/\./g,' ').trim();
+  const album=match[2].replace(/\./g,' ').trim();
+  const year=match[3];
+  return {title:`${artist} - ${album} (${year})`,artist,album,year};
+}
+function render(){
+  stack.querySelectorAll('.record-card').forEach(image=>image.remove());
+  if(!albumFiles.length){
+    title.textContent='The Trivia Dad Record Collection';
+    counter.textContent='0 / 0';meta.textContent='';placeholder.hidden=false;area.classList.add('is-empty');return;
+  }
+  const filename=albumFiles[current];
+  const info=details(filename);
+  title.textContent=info.title;
+  meta.textContent=info.artist?`${info.artist} · ${info.year}`:'';
+  counter.textContent=`${current+1} / ${albumFiles.length}`;
+  placeholder.hidden=true;area.classList.remove('is-empty');
+  // Build the remaining stack from bottom to top. Each PNG is placed exactly as supplied:
+  // no CSS rotation, scaling differences, or cropping are applied to individual sleeves.
+  for(let i=albumFiles.length-1;i>=current;i--){
+    const image=document.createElement('img');
+    image.className='record-card';
+    image.src=`./albums/${encodeURIComponent(albumFiles[i])}`;
+    image.alt=i===current?info.title:'';
+    image.draggable=false;
+    image.style.zIndex=String(albumFiles.length-i);
+    image.addEventListener('error',()=>{
+      if(i===current){placeholder.textContent=`Unable to load album cover: ${filename}`;placeholder.hidden=false;area.classList.add('is-empty');}
+    },{once:true});
+    stack.appendChild(image);
+  }
+}
+function move(direction){
+  if(!albumFiles.length||animating)return;
+  animating=true;
+  const top=stack.querySelector('.record-card:last-child');
+  if(top){
+    top.classList.add(direction>0?'is-leaving-next':'is-leaving-prev');
+  }
+  window.setTimeout(()=>{
+    current=(current+direction+albumFiles.length)%albumFiles.length;
+    render();
+    animating=false;
+  },320);
+}
+document.getElementById('next').addEventListener('click',()=>move(1));
+document.getElementById('previous').addEventListener('click',()=>move(-1));
+area.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
+area.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);});
+render();
+</script>
+</body></html>
