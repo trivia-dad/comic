@@ -1,17 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>lassic TV Shows | The Adventures of Trivia Dad</title>
-    <link rel="stylesheet" href="./assets/section.css"></head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse the Trivia Dad collection of classic television show artwork.">
+<title>Classic TV Shows | The Adventures of Trivia Dad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142f49;--ink:#111820;--blue:#a9dff2;--cream:#fffdf7;--line:#a9bdc9}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:#fff}body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}
+.masthead{position:relative;width:100%;line-height:0;background:var(--navy);overflow:hidden}.masthead picture{display:block;width:100%}.masthead img{display:block;width:100%;height:auto}
+main{max-width:1500px;margin:0 auto;padding:28px 20px 40px}.intro{text-align:center;margin:0 auto 18px;max-width:760px}.intro p{font:400 clamp(15px,1.5vw,19px)/1.45 Kalam,cursive;margin:0;color:#30343a}
+.tv-widget{width:100%;max-width:860px;margin:0 auto;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;background:var(--cream);box-shadow:0 2px 3px #0000000d}.widget-heading{min-height:64px;margin:0;display:flex;align-items:center;padding:10px 22px;background:var(--blue);border-bottom:1px solid #8fcfe4;font:400 clamp(21px,2.25vw,30px)/1.15 'Barlow Condensed',Arial,sans-serif;color:#111;letter-spacing:.1px}.widget-body{padding:14px 18px 22px}/* Each TV-show artwork file uses the same full canvas dimensions as the TV overlay.
+   The artwork itself is transparent outside the CRT picture, so the slideshow can
+   simply stack each image at 100% without calculating screen coordinates. */
+.tv-stage{position:relative;width:min(100%,780px);aspect-ratio:3/2;margin:0 auto 42px;isolation:isolate;background: transparent;}
+.tv-stack{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:hidden;touch-action:pan-y;user-select:none;}
+.tv-card{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0;transition:opacity .5s ease-in-out;}
+.tv-card.active{opacity:1;}
+/* static.png is a screen-only intermission asset, so it is fitted to the CRT opening. */
+.tv-card.is-static{left:16.7%;top:23.7%;width:53.7%;height:53.5%;object-fit:cover;border-radius:10%;background: transparent;}
+.tv-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;color:#f8e7c4;font:700 clamp(12px,1.6vw,19px)/1.25 Kalam,cursive;background:#111;}
+.tv-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;pointer-events:none;}
+.remote-button{position:absolute;z-index:3;right:-3%;bottom:-9%;width:19%;max-width:160px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 3px #0003);transition:transform .15s ease;}
+.remote-button img{display:block;width:100%;height:auto;}
+.remote-button:hover{transform:translateY(-4px) rotate(-2deg)}
+.remote-button:active{transform:translateY(1px) scale(.97)}
+.remote-button:focus-visible{outline:3px solid #e3b82f;outline-offset:4px;border-radius:12px}
+.tv-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin:16px auto 0}.tv-button{appearance:none;border:2px solid #102b43;border-radius:999px;background:var(--navy);color:white;min-width:48px;height:44px;padding:0 17px;font:700 25px/1 'Barlow Condensed',Arial,sans-serif;cursor:pointer;box-shadow:0 2px 0 #091b2b}.tv-button:hover{background:#205779}.tv-button:focus-visible{outline:3px solid #e3b82f;outline-offset:3px}.counter{min-width:88px;text-align:center;font:700 15px 'Barlow Condensed',Arial,sans-serif;color:#34414b}.hint{text-align:center;margin:12px 0 0;color:#5b5b5b;font:400 14px/1.35 Kalam,cursive}.tv-meta{text-align:center;margin:4px 0 0;font:400 15px Kalam,cursive;color:#4a4a4a}
+footer{margin:0;background:var(--navy);color:#fff;text-align:center;padding:18px 12px;font-size:14px}
+@media(max-width:650px){main{padding:16px 10px 24px}.tv-widget{width:100%;max-width:600px;border-radius:16px}.widget-heading{min-height:54px;padding:8px 14px;font-size:23px}.widget-body{padding:8px 8px 18px}.tv-stage{width:100%;margin-bottom:34px}.remote-button{width:20%;right:-2%;bottom:-8%;}.tv-controls{gap:16px;margin-top:12px}.tv-button{height:42px;min-width:44px}.hint{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tv-card{transition:none}}
+</style>
+</head>
 <body>
-<header>
-    <a href="./index.html">← Home</a>
-    <span>THE ADVENTURES OF TRIVIA DAD</span>
+<header class="masthead" aria-label="Trivia Dad Classic TV Shows">
+<picture>
+  <source media="(max-width: 650px)" srcset="assets/classictvshows-banner-mobile.webp">
+  <img src="assets/classictvshows-banner-desktop.webp" alt="Trivia Dad presents Classic TV Shows — the family enjoying classic television in their living room">
+</picture>
 </header>
+<main>
+<div class="intro"><p>Take a trip back to the golden age of television. Tune in, change channels and enjoy the classic shows!</p></div>
+<section class="tv-widget" aria-label="Classic TV Shows collection">
+<h1 class="widget-heading" id="show-title">The Trivia Dad Television Collection</h1>
+<div class="widget-body">
+<div class="tv-stage" id="tv-stage">
+  <div class="tv-stack" id="tv-stack" aria-label="Classic TV show artwork" aria-live="polite">
+    <img class="tv-card active" id="tv-image-a" alt="" draggable="false">
+    <img class="tv-card" id="tv-image-b" alt="" draggable="false">
+    <div class="tv-placeholder" id="tv-placeholder" hidden>Unable to load the TV artwork.</div>
+  </div>
+  <img class="tv-frame" src="assets/vintage-tv-overlay.png" alt="" aria-hidden="true" draggable="false">
+  <button class="remote-button" id="remote-button" type="button" aria-label="Change to the next TV channel" title="Change channel">
+    <img src="assets/remote-hand.png" alt="" draggable="false">
+  </button>
+</div>
+<div class="tv-controls">
+<span class="counter" id="counter" aria-live="polite">0 / 0</span>
+</div>
+<p class="hint">Tap the remote to change channels.</p>
+<p class="tv-meta" id="show-meta"></p>
+</div>
+</section>
+</main>
+<footer>Copyright conrad4peace.com All Rights Reserved.</footer>
+<script>
+/* Add TV artwork filenames in the order they should appear.
+   Naming format: TV.Show.Name-YYYY-Title.webp or TV.Show.Name-YYYY-Scene.webp.
+   Add 'static.png' between shows for a channel-change intermission.
+   TV-show artwork uses the same canvas size as vintage-tv-overlay.png.
+   Dots in the show name are displayed as spaces. */
+const tvShowFiles = [
+  'Get.Smart-1965-Title.webp',
+  'Get.Smart-1965-Scene.webp',
+  'Giligans.Island-1964-Title.webp',
+  'Giligans.Island-1964-Scene.webp',
+  'Bewitched-1964-Title.webp',
+  'Hogans.Heroes-1965-Scene.webp',
+  'Land.Of.The.Giants-1968-Title.webp',
+  'Land.Of.The.Giants-1968-Scene.webp',
+  'Mr.Ed-1961-Scene.webp',
+  'StarTrek-1966-Scene.webp',
+  'The.Addams.Family-1964-Title.webp',
+  'The.Addams.Family-1964-Scene.webp',
+  'The.Brady.Bunch-1969-Scene.webp',
+  'Thunderbirds-1965-Scene.webp',
+  'LostInSpace-1965-Title.webp',
+  'LostInSpace-1965-Scene.webp',
+  'Trivia.Dad.Classic.TV.Shows-2026-Title2.png'
+];
 
+const stage = document.getElementById('tv-stage');
+const placeholder = document.getElementById('tv-placeholder');
+const title = document.getElementById('show-title');
+const meta = document.getElementById('show-meta');
+const counter = document.getElementById('counter');
+const imageA = document.getElementById('tv-image-a');
+const imageB = document.getElementById('tv-image-b');
+let current = 0;
+let activeImage = imageA;
+let inactiveImage = imageB;
+let startX = 0;
+let startY = 0;
+let animating = false;
 
-    <h1>Coming Soon</h1>
+function details(filename) {
+  if (filename.toLowerCase() === 'static.png') {
+    return { title: 'Changing Channels', meta: '', isStatic: true };
+  }
+  const clean = filename.replace(/\.[^.]+$/, '');
+  const match = clean.match(/^(.*?)-(\d{4})-(Title|Scene)$/i);
+  if (!match) return { title: clean.replace(/\./g, ' '), meta: '', isStatic: false };
+  return {
+    title: `${match[1].replace(/\./g, ' ').trim()} (${match[2]})`,
+    meta: '',
+    isStatic: false
+  };
+}
 
+function imagePath(filename) {
+  return `./tvshows/${encodeURIComponent(filename)}`;
+}
+
+function setSlide(image, filename) {
+  const info = details(filename);
+  image.classList.toggle('is-static', info.isStatic);
+  image.alt = info.isStatic ? 'Television static between classic shows' : info.title;
+  return new Promise((resolve, reject) => {
+    image.onload = () => resolve();
+    image.onerror = () => reject(new Error(`Unable to load TV image: ${filename}`));
+    image.src = imagePath(filename);
+    if (image.complete && image.naturalWidth > 0) resolve();
+  });
+}
+
+function updateHeading() {
+  const info = details(tvShowFiles[current]);
+  title.textContent = info.title;
+  meta.textContent = info.meta;
+  counter.textContent = `${current + 1} / ${tvShowFiles.length}`;
+}
+
+async function initialise() {
+  if (!tvShowFiles.length) {
+    title.textContent = 'The Trivia Dad Television Collection';
+    counter.textContent = '0 / 0';
+    placeholder.hidden = false;
+    return;
+  }
+  try {
+    await setSlide(activeImage, tvShowFiles[current]);
+    activeImage.classList.add('active');
+    updateHeading();
+  } catch (error) {
+    placeholder.textContent = error.message;
+    placeholder.hidden = false;
+  }
+}
+
+async function move(direction) {
+  if (!tvShowFiles.length || animating) return;
+  animating = true;
+  const nextIndex = (current + direction + tvShowFiles.length) % tvShowFiles.length;
+
+  try {
+    // Load the next image into the hidden layer first. Once ready, fade it
+    // in over the current image while the current image fades out underneath.
+    await setSlide(inactiveImage, tvShowFiles[nextIndex]);
+    inactiveImage.classList.add('active');
+    activeImage.classList.remove('active');
+
+    current = nextIndex;
+    updateHeading();
+
+    window.setTimeout(() => {
+      const previous = activeImage;
+      activeImage = inactiveImage;
+      inactiveImage = previous;
+      animating = false;
+    }, 520);
+  } catch (error) {
+    placeholder.textContent = error.message;
+    placeholder.hidden = false;
+    animating = false;
+  }
+}
+
+document.getElementById('remote-button').addEventListener('click', () => move(1));
+
+stage.addEventListener('touchstart', event => {
+  startX = event.changedTouches[0].clientX;
+  startY = event.changedTouches[0].clientY;
+}, { passive: true });
+
+stage.addEventListener('touchend', event => {
+  const dx = event.changedTouches[0].clientX - startX;
+  const dy = event.changedTouches[0].clientY - startY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+window.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') move(1);
+  if (event.key === 'ArrowLeft') move(-1);
+});
+
+initialise();
+</script>
 </body>
 </html>
