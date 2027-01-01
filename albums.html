@@ -16,14 +16,20 @@ main{max-width:1500px;margin:0 auto;padding:28px 20px 40px}.intro{text-align:cen
 footer{margin:0;background:var(--navy);color:#fff;text-align:center;padding:18px 12px;font-size:14px}
 @media(max-width:650px){main{padding:16px 10px 24px}.album-widget{width:100%;max-width:600px;border-radius:16px}.widget-heading{min-height:54px;padding:8px 14px;font-size:23px}.widget-body{padding:8px 8px 18px}.record-area{width:min(100%,480px)}.record-controls{gap:16px}.record-button{height:42px;min-width:44px}.hint{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.record-card{transition:none}}
+
+.home-banner-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.home-banner-link:focus-visible{outline:3px solid #d92b82;outline-offset:3px}
 </style>
 </head>
 <body>
 <header class="masthead" aria-label="Trivia Dad Classic Albums">
+<a class="home-banner-link" href="index.html" aria-label="Return to the Trivia Dad home page">
 <picture>
   <source media="(max-width: 650px)" srcset="assets/classicalbums-banner-mobile.png">
   <img src="assets/classicalbum-banner-desktop.png" alt="Trivia Dad presents Classic Albums — a cartoon record shop with vinyl shelves and a turntable">
 </picture>
+
+</a>
 </header>
 <main><div class="intro"><p>Take a rummage through the Trivia Dad record collection. Pick a sleeve, turn it over, and see what’s next!</p></div>
 <section class="album-widget" aria-label="Classic Albums record collection"><h1 class="widget-heading" id="album-title">The Trivia Dad Record Collection</h1><div class="widget-body">
@@ -50,7 +56,7 @@ const albumFiles = [
   'Bruce.Springsteen-Born.In.The.USA-1984.png',
   'Prince-Purple.Rain-1984.png',
   'Eric.Clapton-Unplugged-1992.png',
-  'TriviaDad-Vinyl.Collection-2026.png'
+  'TriviaDad-vinyl.record-2027.png'
 ];
 const area=document.getElementById('record-area');
 const stack=document.getElementById('record-stack');

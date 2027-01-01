@@ -31,14 +31,20 @@ main{max-width:1500px;margin:0 auto;padding:28px 20px 40px}.intro{text-align:cen
 footer{margin:0;background:var(--navy);color:#fff;text-align:center;padding:18px 12px;font-size:14px}
 @media(max-width:650px){main{padding:16px 10px 24px}.tv-widget{width:100%;max-width:600px;border-radius:16px}.widget-heading{min-height:54px;padding:8px 14px;font-size:23px}.widget-body{padding:8px 8px 18px}.tv-stage{width:100%;margin-bottom:34px}.remote-button{width:20%;right:-2%;bottom:-8%;}.tv-controls{gap:16px;margin-top:12px}.tv-button{height:42px;min-width:44px}.hint{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tv-card{transition:none}}
+
+.home-banner-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.home-banner-link:focus-visible{outline:3px solid #d92b82;outline-offset:3px}
 </style>
 </head>
 <body>
 <header class="masthead" aria-label="Trivia Dad Classic TV Shows">
+<a class="home-banner-link" href="index.html" aria-label="Return to the Trivia Dad home page">
 <picture>
   <source media="(max-width: 650px)" srcset="assets/classictvshows-banner-mobile.webp">
   <img src="assets/classictvshows-banner-desktop.webp" alt="Trivia Dad presents Classic TV Shows — the family enjoying classic television in their living room">
 </picture>
+
+</a>
 </header>
 <main>
 <div class="intro"><p>Take a trip back to the golden age of television. Tune in, change channels and enjoy the classic shows!</p></div>

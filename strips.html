@@ -1,276 +1,599 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="TriviaDad Gazette — the latest adventures of Trivia Dad, with news and vintage advertisements.">
-<title>TriviaDad Gazette</title>
-<style>
-:root{--paper:#f3e8cf;--ink:#29241d;--rule:#625744}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#b9ad94;color:var(--ink)}
-body{font-family:Georgia,"Times New Roman",serif}
-.newspaper{width:min(100%,1100px);margin:0 auto;padding:14px 16px 18px;background:transparent;box-shadow:0 0 24px #342b1e35}
-.masthead{display:grid;grid-template-columns:108px minmax(0,1fr) 108px;gap:10px;align-items:center;border-bottom:4px double var(--ink);padding:0 0 8px}
-.masthead-logo{width:100%;height:105px;object-fit:contain;filter:sepia(.25)}
-.masthead-title{display:block;width:100%;height:auto;max-height:132px;object-fit:contain}
-.masthead-right{display:block;width:100%;height:auto}
-.issue-line{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:8px;border-top:1px solid var(--ink);border-bottom:4px double var(--ink);padding:5px 2px 6px;margin-top:5px;font-weight:bold;font-size:clamp(10px,1.55vw,15px);letter-spacing:.035em;text-transform:uppercase}
-.issue-line span:nth-child(2){text-align:center}
-.issue-line span:last-child{text-align:right;white-space:nowrap}
-.front-grid{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(245px,1fr);gap:12px;margin-top:12px;align-items:start}
-.left-column{min-width:0}
-.article-image{display:block;width:100%;height:auto}
-.lead-article{width:100%;margin-bottom:10px}
-.comic-block{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:8px 0;margin:8px 0 10px}
-.comic-heading{font-weight:bold;text-align:center;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(12px,1.8vw,18px);margin:0 0 7px}
-.comic-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:start}
-.comic-strip img{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#fff}
-.lower-articles{display:grid;grid-template-columns:.82fr 1.35fr;gap:8px;align-items:start}
-.lower-articles img{display:block;width:100%;height:auto}
-.sidebar{border-left:1px solid var(--rule);padding-left:10px;display:flex;flex-direction:column;gap:9px}
-.ad-image{display:block;width:100%;height:auto}
-.missing-date{font-style:italic}
-@media(max-width:650px){
- .newspaper{padding:8px}
- .masthead{grid-template-columns:70px minmax(0,1fr) 70px;gap:5px}
- .masthead-logo{height:70px}
- .front-grid{grid-template-columns:1fr}
- .sidebar{border-left:0;border-top:3px double var(--ink);padding:9px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .issue-line{font-size:9px;letter-spacing:0}
-}
-@media(max-width:430px){
- .masthead{grid-template-columns:54px minmax(0,1fr) 54px}
- .masthead-logo{height:54px}
- .comic-strip{grid-template-columns:1fr}
- .sidebar{grid-template-columns:1fr}
- .lower-articles{grid-template-columns:1fr}
-}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="TriviaDad Gazette — the latest adventures of Trivia Dad, with news and vintage advertisements.">
+    <title>TriviaDad Gazette</title>
+    <style>
+        :root {
+            --paper: #f3e8cf;
+            --ink: #29241d;
+            --rule: #625744
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #b9ad94;
+            color: var(--ink)
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif
+        }
+
+        .newspaper {
+            width: min(100%, 1100px);
+            margin: 0 auto;
+            padding: 14px 16px 18px;
+            background: transparent;
+            box-shadow: 0 0 24px #342b1e35
+        }
+
+        .masthead {
+            display: grid;
+            grid-template-columns:108px minmax(0, 1fr) 108px;
+            gap: 10px;
+            align-items: center;
+            border-bottom: 4px double var(--ink);
+            padding: 0 0 8px
+        }
+
+        .masthead-logo {
+            width: 100%;
+            height: 105px;
+            object-fit: contain;
+            filter: sepia(.25)
+        }
+
+        .masthead-title {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 132px;
+            object-fit: contain
+        }
+
+        .masthead-right {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .issue-line {
+            display: grid;
+            grid-template-columns:1fr 1.5fr 1fr;
+            align-items: center;
+            gap: 8px;
+            border-top: 1px solid var(--ink);
+            border-bottom: 4px double var(--ink);
+            padding: 5px 2px 6px;
+            margin-top: 5px;
+            font-weight: bold;
+            font-size: clamp(10px, 1.55vw, 15px);
+            letter-spacing: .035em;
+            text-transform: uppercase
+        }
+
+        .issue-line span:nth-child(2) {
+            text-align: center
+        }
+
+        .issue-line span:last-child {
+            text-align: right;
+            white-space: nowrap
+        }
+
+        .front-grid {
+            display: grid;
+            grid-template-columns:minmax(0, 1.78fr) minmax(245px, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+            align-items: start
+        }
+
+        .left-column {
+            min-width: 0
+        }
+
+        .article-image {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .lead-article {
+            width: 100%;
+            margin-bottom: 10px
+        }
+
+        .comic-block {
+            border-top: 3px double var(--ink);
+            border-bottom: 3px double var(--ink);
+            padding: 8px 0;
+            margin: 8px 0 10px
+        }
+
+        .comic-heading {
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            font-size: clamp(12px, 1.8vw, 18px);
+            margin: 0 0 7px
+        }
+
+        .comic-strip {
+            display: grid;
+            grid-template-columns:repeat(3, minmax(0, 1fr));
+            gap: 5px;
+            align-items: start
+        }
+
+        .comic-strip img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--ink);
+            background: #fff
+        }
+
+        .lower-articles {
+            display: grid;
+            grid-template-columns:.82fr 1.35fr;
+            gap: 8px;
+            align-items: start
+        }
+
+        .lower-articles img {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .sidebar {
+            border-left: 1px solid var(--rule);
+            padding-left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .ad-image {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .missing-date {
+            font-style: italic
+        }
+
+        @media (max-width: 650px) {
+            .newspaper {
+                padding: 8px
+            }
+
+            .masthead {
+                grid-template-columns:70px minmax(0, 1fr) 70px;
+                gap: 5px
+            }
+
+            .masthead-logo {
+                height: 70px
+            }
+
+            .front-grid {
+                grid-template-columns:1fr
+            }
+
+            .sidebar {
+                border-left: 0;
+                border-top: 3px double var(--ink);
+                padding: 9px 0 0;
+                display: grid;
+                grid-template-columns:repeat(3, minmax(0, 1fr));
+                gap: 6px
+            }
+
+            .issue-line {
+                font-size: 9px;
+                letter-spacing: 0
+            }
+        }
+
+        @media (max-width: 430px) {
+            .masthead {
+                grid-template-columns:54px minmax(0, 1fr) 54px
+            }
+
+            .masthead-logo {
+                height: 54px
+            }
+
+            .comic-strip {
+                grid-template-columns:1fr
+            }
+
+            .sidebar {
+                grid-template-columns:1fr
+            }
+
+            .lower-articles {
+                grid-template-columns:1fr
+            }
+        }
 
 
-/* Full-page newspaper flip, adapted from the supplied flip.html */
-html,body{width:100%;min-height:100%;margin:0}
-body{overflow-x:hidden;background-color:var(--paper);background-image:url('assets/paper-texture.webp');background-repeat:repeat;background-size:73px 65px;background-position:top left}
-.book-viewport{width:100%;min-height:100vh;perspective:2500px;position:relative;transform-style:preserve-3d;background:transparent}
-.page{position:absolute;inset:0;width:100%;min-height:100vh;overflow-y:auto;background-color:var(--paper);background-image:url('assets/paper-texture.webp');background-repeat:repeat;background-size:73px 65px;background-position:top left;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1s cubic-bezier(.645,.045,.355,1)}
-.page-top{z-index:2;transform-origin:left center;box-shadow:inset -15px 0 30px rgba(0,0,0,.05)}
-.page-under{z-index:1}
-.book-viewport.is-flipped .page-top{transform:rotateY(-180deg);pointer-events:none}
-.corner-curl{position:fixed;bottom:0;right:0;width:80px;height:80px;cursor:pointer;z-index:10;border:0;padding:0;background:linear-gradient(135deg,var(--paper) 45%,rgba(0,0,0,.12) 49%,#e2dfd7 50%,#fff 80%);box-shadow:-4px -4px 10px rgba(0,0,0,.15);border-top-left-radius:12px;transition:width .3s ease,height .3s ease}
-.corner-curl:hover{width:115px;height:115px}
-.corner-peek{position:fixed;bottom:0;right:0;width:80px;height:80px;background:var(--paper);clip-path:polygon(100% 0,0 100%,100% 100%);z-index:5;pointer-events:none;transition:width .3s ease,height .3s ease}
-.corner-curl:hover + .corner-peek{width:115px;height:115px}
-.page-under .corner-curl,.page-under .corner-peek{display:none}
-@media(max-width:650px){
- .page{overflow-y:auto}
- .corner-curl{width:62px;height:62px}
- .corner-curl:hover{width:76px;height:76px}
- .corner-peek{width:62px;height:62px}
- .corner-curl:hover + .corner-peek{width:76px;height:76px}
-}
-@media(prefers-reduced-motion:reduce){.page{transition:none}}
-</style>
+        /* Full-page newspaper flip, adapted from the supplied flip.html */
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: var(--paper);
+            background-image: url('assets/paper-texture.webp');
+            background-repeat: repeat;
+            background-size: 73px 65px;
+            background-position: top left
+        }
+
+        .book-viewport {
+            width: 100%;
+            min-height: 100vh;
+            perspective: 2500px;
+            position: relative;
+            transform-style: preserve-3d;
+            background: transparent
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+            background-color: var(--paper);
+            background-image: url('assets/paper-texture.webp');
+            background-repeat: repeat;
+            background-size: 73px 65px;
+            background-position: top left;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: transform 1s cubic-bezier(.645, .045, .355, 1)
+        }
+
+        .page-top {
+            z-index: 2;
+            transform-origin: left center;
+            box-shadow: inset -15px 0 30px rgba(0, 0, 0, .05)
+        }
+
+        .page-under {
+            z-index: 1
+        }
+
+        .book-viewport.is-flipped .page-top {
+            transform: rotateY(-180deg);
+            pointer-events: none
+        }
+
+        .corner-curl {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            z-index: 10;
+            border: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--paper) 45%, rgba(0, 0, 0, .12) 49%, #e2dfd7 50%, #fff 80%);
+            box-shadow: -4px -4px 10px rgba(0, 0, 0, .15);
+            border-top-left-radius: 12px;
+            transition: width .3s ease, height .3s ease
+        }
+
+        .corner-curl:hover {
+            width: 115px;
+            height: 115px
+        }
+
+        .corner-peek {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: var(--paper);
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+            z-index: 5;
+            pointer-events: none;
+            transition: width .3s ease, height .3s ease
+        }
+
+        .corner-curl:hover + .corner-peek {
+            width: 115px;
+            height: 115px
+        }
+
+        .page-under .corner-curl, .page-under .corner-peek {
+            display: none
+        }
+
+        @media (max-width: 650px) {
+            .page {
+                overflow-y: auto
+            }
+
+            .corner-curl {
+                width: 62px;
+                height: 62px
+            }
+
+            .corner-curl:hover {
+                width: 76px;
+                height: 76px
+            }
+
+            .corner-peek {
+                width: 62px;
+                height: 62px
+            }
+
+            .corner-curl:hover + .corner-peek {
+                width: 76px;
+                height: 76px
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .page {
+                transition: none
+            }
+        }
+
+        .home-banner-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        .home-banner-link:focus-visible {
+            outline: 3px solid #d92b82;
+            outline-offset: 3px
+        }
+    </style>
 </head>
 <body>
 <div class="book-viewport" id="bookViewport">
-  <div class="page page-under"><main class="newspaper">
-  <header class="masthead">
-    <img class="masthead-logo" src="assets/triviadad-logo-newsprint.png" alt="Trivia Dad logo">
-    <img class="masthead-title" src="assets/gazette-masthead.webp" alt="TriviaDad Gazette">
-    <img class="masthead-right" src="assets/gazette-masthead-right.webp" alt="A family newspaper for curious minds">
-  </header>
-  <div class="issue-line" aria-label="Newspaper issue information">
-    <span data-volume-issue>VOL. —, NO. —</span>
-    <span data-issue-date class="missing-date">DATE NOT SET</span>
-    <span>PRICE 5 CENTS</span>
-  </div>
+    <div class="page page-under">
+        <main class="newspaper">
+            <header class="masthead">
+                <a class="home-banner-link" href="index.html" aria-label="Return to the Trivia Dad home page">
+                    <img class="masthead-logo" src="assets/triviadad-logo-newsprint.png" alt="Trivia Dad logo">
+                    <img class="masthead-title" src="assets/gazette-masthead.webp" alt="TriviaDad Gazette">
+                    <img class="masthead-right" src="assets/gazette-masthead-right.webp"
+                         alt="A family newspaper for curious minds">
 
-  <section class="front-grid">
-    <div class="left-column">
-      <img class="article-image lead-article" src="assets/article-lead.webp" alt="Lead article: Trivia Dad solves another household mystery">
-      <section class="comic-block" aria-label="Trivia Dad comic strip">
-        <h2 class="comic-heading">The Adventures of Trivia Dad</h2>
-        <div class="comic-strip" data-comic-strip></div>
-      </section>
-      <div class="lower-articles">
-        <img src="assets/article-school.webp" alt="Local school holds science exhibition">
-        <div>
-          <img src="assets/article-cricket.webp" alt="Backyard cricket season kicks off in style">
-          <img src="assets/article-greyhound.webp" alt="Greyhound racing at Northvale Track">
-        </div>
-      </div>
-    </div>
-    <aside class="sidebar" aria-label="Vintage advertisements">
-      <img class="ad-image" src="assets/ad-sewing-machine.webp" alt="Vintage advertisement for an electric sewing machine kit">
-      <img class="ad-image" src="assets/ad-seven-jewels.webp" alt="Vintage advertisement for a seven-jewel wristwatch">
-      <img class="ad-image" src="assets/ad-boots.webp" alt="Vintage advertisement for men's boots and a sales kit">
-    </aside>
-  </section>
-  <button class="corner-curl" type="button" aria-label="Turn to the next newspaper issue" title="Turn page"></button>
-  <div class="corner-peek" aria-hidden="true"></div>
-</main></div>
-  <div class="page page-top"><main class="newspaper">
-  <header class="masthead">
-    <img class="masthead-logo" src="assets/triviadad-logo-newsprint.png" alt="Trivia Dad logo">
-    <img class="masthead-title" src="assets/gazette-masthead.webp" alt="TriviaDad Gazette">
-    <img class="masthead-right" src="assets/gazette-masthead-right.webp" alt="A family newspaper for curious minds">
-  </header>
-  <div class="issue-line" aria-label="Newspaper issue information">
-    <span data-volume-issue>VOL. —, NO. —</span>
-    <span data-issue-date class="missing-date">DATE NOT SET</span>
-    <span>PRICE 5 CENTS</span>
-  </div>
+                </a>
+            </header>
+            <div class="issue-line" aria-label="Newspaper issue information">
+                <span data-volume-issue>VOL. —, NO. —</span>
+                <span data-issue-date class="missing-date">DATE NOT SET</span>
+                <span>PRICE 5 CENTS</span>
+            </div>
 
-  <section class="front-grid">
-    <div class="left-column">
-      <img class="article-image lead-article" src="assets/article-lead.webp" alt="Lead article: Trivia Dad solves another household mystery">
-      <section class="comic-block" aria-label="Trivia Dad comic strip">
-        <h2 class="comic-heading">The Adventures of Trivia Dad</h2>
-        <div class="comic-strip" data-comic-strip></div>
-      </section>
-      <div class="lower-articles">
-        <img src="assets/article-school.webp" alt="Local school holds science exhibition">
-        <div>
-          <img src="assets/article-cricket.webp" alt="Backyard cricket season kicks off in style">
-          <img src="assets/article-greyhound.webp" alt="Greyhound racing at Northvale Track">
-        </div>
-      </div>
+            <section class="front-grid">
+                <div class="left-column">
+                    <img class="article-image lead-article" src="assets/article-lead.webp"
+                         alt="Lead article: Trivia Dad solves another household mystery">
+                    <section class="comic-block" aria-label="Trivia Dad comic strip">
+                        <h2 class="comic-heading">The Adventures of Trivia Dad</h2>
+                        <div class="comic-strip" data-comic-strip></div>
+                    </section>
+                    <div class="lower-articles">
+                        <img src="assets/article-school.webp" alt="Local school holds science exhibition">
+                        <div>
+                            <img src="assets/article-cricket.webp" alt="Backyard cricket season kicks off in style">
+                            <img src="assets/article-greyhound.webp" alt="Greyhound racing at Northvale Track">
+                        </div>
+                    </div>
+                </div>
+                <aside class="sidebar" aria-label="Vintage advertisements">
+                    <img class="ad-image" src="assets/ad-sewing-machine.webp"
+                         alt="Vintage advertisement for an electric sewing machine kit">
+                    <img class="ad-image" src="assets/ad-seven-jewels.webp"
+                         alt="Vintage advertisement for a seven-jewel wristwatch">
+                    <img class="ad-image" src="assets/ad-boots.webp"
+                         alt="Vintage advertisement for men's boots and a sales kit">
+                </aside>
+            </section>
+            <button class="corner-curl" type="button" aria-label="Turn to the next newspaper issue"
+                    title="Turn page"></button>
+            <div class="corner-peek" aria-hidden="true"></div>
+        </main>
     </div>
-    <aside class="sidebar" aria-label="Vintage advertisements">
-      <img class="ad-image" src="assets/ad-sewing-machine.webp" alt="Vintage advertisement for an electric sewing machine kit">
-      <img class="ad-image" src="assets/ad-seven-jewels.webp" alt="Vintage advertisement for a seven-jewel wristwatch">
-      <img class="ad-image" src="assets/ad-boots.webp" alt="Vintage advertisement for men's boots and a sales kit">
-    </aside>
-  </section>
-  <button class="corner-curl" type="button" aria-label="Turn to the next newspaper issue" title="Turn page"></button>
-  <div class="corner-peek" aria-hidden="true"></div>
-</main></div>
+    <div class="page page-top">
+        <main class="newspaper">
+            <header class="masthead">
+                <img class="masthead-logo" src="assets/triviadad-logo-newsprint.png" alt="Trivia Dad logo">
+                <img class="masthead-title" src="assets/gazette-masthead.webp" alt="TriviaDad Gazette">
+                <img class="masthead-right" src="assets/gazette-masthead-right.webp"
+                     alt="A family newspaper for curious minds">
+            </header>
+            <div class="issue-line" aria-label="Newspaper issue information">
+                <span data-volume-issue>VOL. —, NO. —</span>
+                <span data-issue-date class="missing-date">DATE NOT SET</span>
+                <span>PRICE 5 CENTS</span>
+            </div>
+
+            <section class="front-grid">
+                <div class="left-column">
+                    <img class="article-image lead-article" src="assets/article-lead.webp"
+                         alt="Lead article: Trivia Dad solves another household mystery">
+                    <section class="comic-block" aria-label="Trivia Dad comic strip">
+                        <h2 class="comic-heading">The Adventures of Trivia Dad</h2>
+                        <div class="comic-strip" data-comic-strip></div>
+                    </section>
+                    <div class="lower-articles">
+                        <img src="assets/article-school.webp" alt="Local school holds science exhibition">
+                        <div>
+                            <img src="assets/article-cricket.webp" alt="Backyard cricket season kicks off in style">
+                            <img src="assets/article-greyhound.webp" alt="Greyhound racing at Northvale Track">
+                        </div>
+                    </div>
+                </div>
+                <aside class="sidebar" aria-label="Vintage advertisements">
+                    <img class="ad-image" src="assets/ad-sewing-machine.webp"
+                         alt="Vintage advertisement for an electric sewing machine kit">
+                    <img class="ad-image" src="assets/ad-seven-jewels.webp"
+                         alt="Vintage advertisement for a seven-jewel wristwatch">
+                    <img class="ad-image" src="assets/ad-boots.webp"
+                         alt="Vintage advertisement for men's boots and a sales kit">
+                </aside>
+            </section>
+            <button class="corner-curl" type="button" aria-label="Turn to the next newspaper issue"
+                    title="Turn page"></button>
+            <div class="corner-peek" aria-hidden="true"></div>
+        </main>
+    </div>
 </div>
 <script>
-(() => {
-  const manifest = [
+    (() => {
+        const manifest = [
 
-    'vol1-strip1-panel1-1-January-2026.png',
-    'vol1-strip1-panel2-1-January-2026.png',
-    'vol1-strip1-panel3-1-January-2026.png',
-    'vol1-strip2-panel1-5-February-2026.png',
-    'vol1-strip2-panel2-5-February-2026.png',
-    'vol1-strip2-panel3-5-February-2026.png',
-    'vol1-strip3-panel1-9-March-2026.png',
-    'vol1-strip3-panel2-9-March-2026.png',
-    'vol1-strip3-panel3-9-March-2026.png',
-    'vol1-strip4-panel1-13-April-2026.png',
-    'vol1-strip4-panel2-13-April-2026.png',
-    'vol1-strip4-panel3-13-April-2026.png',
-    'vol1-strip5-panel1-17-May-2026.png',
-    'vol1-strip5-panel2-17-May-2026.png',
-    'vol1-strip5-panel3-17-May-2026.png',
-    'vol1-strip6-panel1-21-June-2026.png',
-    'vol1-strip6-panel2-21-June-2026.png',
-    'vol1-strip6-panel3-21-June-2026.png',
-    'vol1-strip7-panel1-25-July-2026.png',
-    'vol1-strip7-panel2-25-July-2026.png',
-    'vol1-strip7-panel3-25-July-2026.png',
-    'vol1-strip8-panel1-29-August-2026.png',
-    'vol1-strip8-panel2-29-August-2026.png',
-    'vol1-strip8-panel3-29-August-2026.png',
-    'vol1-strip9-panel1-30-September-2026.png',
-    'vol1-strip9-panel2-30-September-2026.png',
-    'vol1-strip9-panel3-30-September-2026.png'
-  ];
+            'vol1-strip1-panel1-1-January-2026.png',
+            'vol1-strip1-panel2-1-January-2026.png',
+            'vol1-strip1-panel3-1-January-2026.png',
+            'vol1-strip2-panel1-5-February-2026.png',
+            'vol1-strip2-panel2-5-February-2026.png',
+            'vol1-strip2-panel3-5-February-2026.png',
+            'vol1-strip3-panel1-9-March-2026.png',
+            'vol1-strip3-panel2-9-March-2026.png',
+            'vol1-strip3-panel3-9-March-2026.png',
+            'vol1-strip4-panel1-13-April-2026.png',
+            'vol1-strip4-panel2-13-April-2026.png',
+            'vol1-strip4-panel3-13-April-2026.png',
+            'vol1-strip5-panel1-17-May-2026.png',
+            'vol1-strip5-panel2-17-May-2026.png',
+            'vol1-strip5-panel3-17-May-2026.png',
+            'vol1-strip6-panel1-21-June-2026.png',
+            'vol1-strip6-panel2-21-June-2026.png',
+            'vol1-strip6-panel3-21-June-2026.png',
+            'vol1-strip7-panel1-25-July-2026.png',
+            'vol1-strip7-panel2-25-July-2026.png',
+            'vol1-strip7-panel3-25-July-2026.png',
+            'vol1-strip8-panel1-29-August-2026.png',
+            'vol1-strip8-panel2-29-August-2026.png',
+            'vol1-strip8-panel3-29-August-2026.png',
+            'vol1-strip9-panel1-30-September-2026.png',
+            'vol1-strip9-panel2-30-September-2026.png',
+            'vol1-strip9-panel3-30-September-2026.png'
+        ];
 
-  const parsed = manifest.map(file => {
-    const match = file.match(/^vol(\d+)-strip(\d+)-panel(\d+)-(\d{1,2}-[A-Za-z]+-\d{4})\.png$/i);
-    if (!match) return null;
-    return {file, volume:+match[1], issue:+match[2], panel:+match[3], date:match[4]};
-  }).filter(Boolean);
+        const parsed = manifest.map(file => {
+            const match = file.match(/^vol(\d+)-strip(\d+)-panel(\d+)-(\d{1,2}-[A-Za-z]+-\d{4})\.png$/i);
+            if (!match) return null;
+            return {file, volume: +match[1], issue: +match[2], panel: +match[3], date: match[4]};
+        }).filter(Boolean);
 
-  const groups = new Map();
-  for (const item of parsed) {
-    const key = `${item.volume}-${item.issue}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
-  }
+        const groups = new Map();
+        for (const item of parsed) {
+            const key = `${item.volume}-${item.issue}`;
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(item);
+        }
 
-  const editions = [...groups.values()]
-    .map(items => items.sort((a,b)=>a.panel-b.panel))
-    .filter(items => items.length === 3 && items[0].panel === 1 && items[1].panel === 2 && items[2].panel === 3)
-    .sort((a,b)=>a[0].volume-b[0].volume || a[0].issue-b[0].issue);
+        const editions = [...groups.values()]
+            .map(items => items.sort((a, b) => a.panel - b.panel))
+            .filter(items => items.length === 3 && items[0].panel === 1 && items[1].panel === 2 && items[2].panel === 3)
+            .sort((a, b) => a[0].volume - b[0].volume || a[0].issue - b[0].issue);
 
-  const viewport = document.getElementById("bookViewport");
-  let currentEdition = 0;
-  let turning = false;
+        const viewport = document.getElementById("bookViewport");
+        let currentEdition = 0;
+        let turning = false;
 
-  function formatDate(value) {
-    const [day, month, year] = value.split("-");
-    return `${day} ${month.toUpperCase()} ${year}`;
-  }
+        function formatDate(value) {
+            const [day, month, year] = value.split("-");
+            return `${day} ${month.toUpperCase()} ${year}`;
+        }
 
-  function renderPage(page, editionIndex) {
-    const edition = editions[editionIndex];
-    const first = edition[0];
-    const last = edition[2];
-    page.querySelector("[data-volume-issue]").textContent = `VOL. ${first.volume}, NO. ${first.issue}`;
-    page.querySelector("[data-issue-date]").textContent = formatDate(last.date);
-    const comic = page.querySelector("[data-comic-strip]");
-    comic.innerHTML = edition.map(panel =>
-      `<img src="strips/${panel.file}" alt="Trivia Dad comic, volume ${first.volume}, issue ${first.issue}, panel ${panel.panel}" loading="eager">`
-    ).join("");
-  }
+        function renderPage(page, editionIndex) {
+            const edition = editions[editionIndex];
+            const first = edition[0];
+            const last = edition[2];
+            page.querySelector("[data-volume-issue]").textContent = `VOL. ${first.volume}, NO. ${first.issue}`;
+            page.querySelector("[data-issue-date]").textContent = formatDate(last.date);
+            const comic = page.querySelector("[data-comic-strip]");
+            comic.innerHTML = edition.map(panel =>
+                `<img src="strips/${panel.file}" alt="Trivia Dad comic, volume ${first.volume}, issue ${first.issue}, panel ${panel.panel}" loading="eager">`
+            ).join("");
+        }
 
-  if (!editions.length) {
-    document.querySelectorAll("[data-comic-strip]").forEach(el => {
-      el.textContent = "No complete three-panel comic strips were found.";
-    });
-    return;
-  }
+        if (!editions.length) {
+            document.querySelectorAll("[data-comic-strip]").forEach(el => {
+                el.textContent = "No complete three-panel comic strips were found.";
+            });
+            return;
+        }
 
-  let topPage = document.querySelector(".page-top");
-  let underPage = document.querySelector(".page-under");
-  renderPage(topPage, currentEdition);
-  renderPage(underPage, (currentEdition + 1) % editions.length);
+        let topPage = document.querySelector(".page-top");
+        let underPage = document.querySelector(".page-under");
+        renderPage(topPage, currentEdition);
+        renderPage(underPage, (currentEdition + 1) % editions.length);
 
-  viewport.addEventListener("click", event => {
-    const trigger = event.target.closest(".corner-curl");
-    if (!trigger || !topPage.contains(trigger) || turning) return;
+        viewport.addEventListener("click", event => {
+            const trigger = event.target.closest(".corner-curl");
+            if (!trigger || !topPage.contains(trigger) || turning) return;
 
-    turning = true;
-    viewport.classList.add("is-flipped");
+            turning = true;
+            viewport.classList.add("is-flipped");
 
-    const onEnd = event => {
-      if (event.target !== topPage || event.propertyName !== "transform") return;
-      topPage.removeEventListener("transitionend", onEnd);
+            const onEnd = event => {
+                if (event.target !== topPage || event.propertyName !== "transform") return;
+                topPage.removeEventListener("transitionend", onEnd);
 
-      currentEdition = (currentEdition + 1) % editions.length;
+                currentEdition = (currentEdition + 1) % editions.length;
 
-      // Stop the completed leaf from animating back to its flat position.
-      // The previous implementation removed .is-flipped while the old leaf
-      // still had .page-top, which triggered a second reverse rotation.
-      const oldTop = topPage;
-      oldTop.style.transition = "none";
-      oldTop.style.transform = "rotateY(0deg)";
-      viewport.classList.remove("is-flipped");
-      void oldTop.offsetHeight;
+                // Stop the completed leaf from animating back to its flat position.
+                // The previous implementation removed .is-flipped while the old leaf
+                // still had .page-top, which triggered a second reverse rotation.
+                const oldTop = topPage;
+                oldTop.style.transition = "none";
+                oldTop.style.transform = "rotateY(0deg)";
+                viewport.classList.remove("is-flipped");
+                void oldTop.offsetHeight;
 
-      oldTop.classList.remove("page-top");
-      oldTop.classList.add("page-under");
-      topPage = underPage;
-      underPage = oldTop;
-      topPage.classList.remove("page-under");
-      topPage.classList.add("page-top");
+                oldTop.classList.remove("page-top");
+                oldTop.classList.add("page-under");
+                topPage = underPage;
+                underPage = oldTop;
+                topPage.classList.remove("page-under");
+                topPage.classList.add("page-top");
 
-      renderPage(underPage, (currentEdition + 1) % editions.length);
+                renderPage(underPage, (currentEdition + 1) % editions.length);
 
-      // Restore transitions only after the layer swap has settled.
-      requestAnimationFrame(() => {
-        oldTop.style.transition = "";
-        oldTop.style.transform = "";
-        turning = false;
-      });
-    };
-    topPage.addEventListener("transitionend", onEnd);
-  });
-})();
+                // Restore transitions only after the layer swap has settled.
+                requestAnimationFrame(() => {
+                    oldTop.style.transition = "";
+                    oldTop.style.transform = "";
+                    turning = false;
+                });
+            };
+            topPage.addEventListener("transitionend", onEnd);
+        });
+    })();
 </script>
 </body>
 </html>
